@@ -42,3 +42,68 @@ import com.example.myfirebase.viewmodel.DetailViewModel
 import com.example.myfirebase.viewmodel.PenyediaViewModel
 import com.example.myfirebase.viewmodel.StatusUiDetail
 import kotlinx.coroutines.launch
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun HalamanDetail(
+    idSiswa: Long,
+    navigateBack: () -> Unit,
+    modifier: Modifier = Modifier,
+    navController: NavHostController,
+    viewModel: DetailViewModel = viewModel(
+        factory = PenyediaViewModel.detailFactory(idSiswa)
+    )
+) {
+    val coroutineScope = rememberCoroutineScope()
+    val status = viewModel.statusUiDetail
+    Scaffold(
+        modifier = modifier,
+        topBar = {
+            SiswaTopAppBar(
+                title = stringResource(DestinasiDetail.titleRes),
+                canNavigateBack = true,
+                navigateUp = navigateBack
+            )
+        },
+        floatingActionButton = {
+            if (status is StatusUiDetail.Success) {
+                FloatingActionButton(
+                    onClick = { navController.navigate("${DestinasiEdit.route}/${idSiswa}") },
+                    shape = MaterialTheme.shapes.medium,
+                    modifier = Modifier.padding(dimensionResource(id = R.dimen.padding_large))
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Edit,
+                        contentDescription = stringResource(R.string.edit_siswa)
+                    )
+                }
+            }
+        }
+    ) { innerPadding ->
+        val bodyModifier = Modifier
+            .padding(innerPadding)
+            .fillMaxSize()
+        when (status) {
+            is StatusUiDetail.Loading -> Column(
+                modifier = bodyModifier,
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) { LoadingScreen() }
+
+            is StatusUiDetail.Error -> ErrorScreen(
+                retryAction = viewModel::loadSiswa,
+                modifier = bodyModifier
+            )
+
+            is StatusUiDetail.Success -> BodyDetailSiswa(
+                siswa = status.siswa,
+                onDelete = {
+                    coroutineScope.launch {
+                        viewModel.deleteSiswa()
+                        navigateBack()
+                    }
+                },
+                modifier = bodyModifier.verticalScroll(rememberScrollState())
+            )
+        }
+    }
+}
