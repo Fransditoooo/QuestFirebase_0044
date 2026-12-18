@@ -42,3 +42,19 @@ class FirebaseRepositorySiswa : RepositorySiswa {
             null
         }
     }
+
+    override suspend fun postDataSiswa(siswa: Siswa) {
+        // Cari dokumen yang field "id"-nya sama.
+        // Kalau ada -> UPDATE. Kalau tidak -> TAMBAH dokumen baru.
+        val docs = collection.whereEqualTo("id", siswa.id).get().await().documents
+        val docRef = docs.firstOrNull()?.reference ?: collection.document()
+        val newId = siswa.id.takeIf { it != 0L } ?: docRef.id.hashCode().toLong()
+
+        val data = hashMapOf(
+            "id" to newId,
+            "nama" to siswa.nama,
+            "alamat" to siswa.alamat,
+            "telpon" to siswa.telpon
+        )
+        docRef.set(data).await()
+    }
