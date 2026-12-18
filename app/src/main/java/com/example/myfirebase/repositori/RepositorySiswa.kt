@@ -30,3 +30,15 @@ class FirebaseRepositorySiswa : RepositorySiswa {
             emptyList()
         }
     }
+
+    override suspend fun getSiswaById(id: Long): Siswa? {
+        return try {
+            // Cari berdasarkan FIELD "id", bukan document ID.
+            // Dokumen dibuat dengan auto-generated ID oleh Firestore,
+            // jadi document ID tidak sama dengan field "id".
+            collection.whereEqualTo("id", id).get().await().documents
+                .firstOrNull()?.toSiswa()
+        } catch (e: Exception) {
+            null
+        }
+    }
