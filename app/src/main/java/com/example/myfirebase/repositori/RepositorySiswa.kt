@@ -58,3 +58,12 @@ class FirebaseRepositorySiswa : RepositorySiswa {
         )
         docRef.set(data).await()
     }
+
+    override suspend fun deleteDataSiswa(id: Long) {
+        // Hapus berdasarkan field "id" (bukan document ID)
+        val docs = collection.whereEqualTo("id", id).get().await().documents
+        for (doc in docs) {
+            doc.reference.delete().await()
+        }
+    }
+}
