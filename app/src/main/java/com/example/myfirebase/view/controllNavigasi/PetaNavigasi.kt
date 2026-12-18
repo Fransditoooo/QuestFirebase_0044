@@ -21,3 +21,45 @@ import com.example.myfirebase.view.route.DestinasiHome
 fun DataSiswaApp(navController: NavHostController = rememberNavController(), modifier: Modifier = Modifier){
     HostNavigasi(navController = navController)
 }
+
+@Composable
+fun HostNavigasi(
+    navController: NavHostController,
+    modifier: Modifier = Modifier
+){
+    NavHost(navController = navController, startDestination = DestinasiHome.route,
+        modifier = Modifier ){
+        composable(DestinasiHome.route) {
+            HomeScreen(navigateToItemEntry = { navController.navigate(DestinasiEntry
+                .route) },
+                navigateToItemUpdate = {
+                    navController.navigate("${DestinasiDetail.route}/$it")})
+        }
+        composable(DestinasiEntry.route){
+            EntrySiswaScreen(navigateBack = { navController.navigate(DestinasiHome.route)
+            })
+        }
+        composable(
+            route = DestinasiDetail.routeWithArgs,
+            arguments = listOf(navArgument(DestinasiDetail.itemIdArg) { type = NavType.LongType })
+        ) { backStackEntry ->
+            val idSiswa = backStackEntry.arguments?.getLong(DestinasiDetail.itemIdArg) ?: 0L
+            HalamanDetail(
+                idSiswa = idSiswa,
+                navigateBack = { navController.navigate(DestinasiHome.route) },
+                navController = navController
+            )
+        }
+        composable(
+            route = DestinasiEdit.routeWithArgs,
+            arguments = listOf(navArgument(DestinasiEdit.itemIdArg) { type = NavType.LongType })
+        ) { backStackEntry ->
+            val idSiswa = backStackEntry.arguments?.getLong(DestinasiEdit.itemIdArg) ?: 0L
+            EditSiswaScreen(
+                idSiswa = idSiswa,
+                navigateBack = { navController.navigate(DestinasiHome.route) },
+                onNavigateUp = { navController.navigateUp() }
+            )
+        }
+    }
+}
