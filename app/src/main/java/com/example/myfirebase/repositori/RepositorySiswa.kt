@@ -11,3 +11,22 @@ interface RepositorySiswa {
     suspend fun postDataSiswa(siswa: Siswa)
     suspend fun deleteDataSiswa(id: Long)
 }
+
+class FirebaseRepositorySiswa : RepositorySiswa {
+    private val db = FirebaseFirestore.getInstance()
+    private val collection = db.collection("siswa")
+
+    private fun DocumentSnapshot.toSiswa(): Siswa = Siswa(
+        id = getLong("id") ?: 0L,
+        nama = getString("nama") ?: "",
+        alamat = getString("alamat") ?: "",
+        telpon = getString("telpon") ?: ""
+    )
+
+    override suspend fun getDataSiswa(): List<Siswa> {
+        return try {
+            collection.get().await().documents.map { it.toSiswa() }
+        } catch (e: Exception) {
+            emptyList()
+        }
+    }
