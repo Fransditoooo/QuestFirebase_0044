@@ -41,3 +41,8 @@ class DetailViewModel(
             }
         }
     }
+
+    suspend fun deleteSiswa() {
+        repositorySiswa.deleteDataSiswa(idSiswa)
+    }
+}
