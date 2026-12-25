@@ -21,3 +21,10 @@ object PenyediaViewModel {
             DetailViewModel(idSiswa, aplikasiDataSiswa().container.repositorySiswa)
         }
     }
+
+    fun editFactory(idSiswa: Long): ViewModelProvider.Factory = viewModelFactory {
+        initializer {
+            EditViewModel(idSiswa, aplikasiDataSiswa().container.repositorySiswa)
+        }
+    }
+}
