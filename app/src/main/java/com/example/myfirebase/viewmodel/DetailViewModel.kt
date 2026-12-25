@@ -8,3 +8,5 @@ import androidx.lifecycle.viewModelScope
 import com.example.myfirebase.modeldata.Siswa
 import com.example.myfirebase.repositori.RepositorySiswa
 import kotlinx.coroutines.launch
+
+sealed interface StatusUiDetail {
