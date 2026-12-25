@@ -25,3 +25,19 @@ class DetailViewModel(
     init {
         loadSiswa()
     }
+
+    fun loadSiswa() {
+        viewModelScope.launch {
+            statusUiDetail = StatusUiDetail.Loading
+            statusUiDetail = try {
+                val siswa = repositorySiswa.getSiswaById(idSiswa)
+                if (siswa != null) {
+                    StatusUiDetail.Success(siswa)
+                } else {
+                    StatusUiDetail.Error
+                }
+            } catch (e: Exception) {
+                StatusUiDetail.Error
+            }
+        }
+    }
