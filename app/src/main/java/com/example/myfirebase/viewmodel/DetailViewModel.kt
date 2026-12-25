@@ -21,3 +21,7 @@ class DetailViewModel(
 ) : ViewModel() {
     var statusUiDetail: StatusUiDetail by mutableStateOf(StatusUiDetail.Loading)
         private set
+
+    init {
+        loadSiswa()
+    }
