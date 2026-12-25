@@ -23,3 +23,14 @@ class HomeViewModel(private val repositorySiswa: RepositorySiswa) : ViewModel() 
         loadSiswa()
     }
 
+    fun loadSiswa() {
+        viewModelScope.launch {
+            statusUiSiswa = StatusUiSiswa.Loading
+            statusUiSiswa = try {
+                StatusUiSiswa.Success(repositorySiswa.getDataSiswa())
+            } catch (e: Exception) {
+                StatusUiSiswa.Error
+            }
+        }
+    }
+}
