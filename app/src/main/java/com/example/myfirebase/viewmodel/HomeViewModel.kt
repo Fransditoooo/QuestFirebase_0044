@@ -8,3 +8,9 @@ import androidx.lifecycle.viewModelScope
 import com.example.myfirebase.modeldata.Siswa
 import com.example.myfirebase.repositori.RepositorySiswa
 import kotlinx.coroutines.launch
+
+sealed interface StatusUiSiswa {
+    data class Success(val siswa: List<Siswa>) : StatusUiSiswa
+    object Error : StatusUiSiswa
+    object Loading : StatusUiSiswa
+}
