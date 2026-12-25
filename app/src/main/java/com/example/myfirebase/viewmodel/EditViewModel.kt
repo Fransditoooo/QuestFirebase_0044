@@ -18,3 +18,12 @@ class EditViewModel(
 ) : ViewModel() {
     var uiStateSiswa by mutableStateOf(UIStateSiswa())
         private set
+
+    init {
+        viewModelScope.launch {
+            val siswa = repositorySiswa.getSiswaById(idSiswa)
+            if (siswa != null) {
+                uiStateSiswa = siswa.toUiStateSiswa(isEntryValid = true)
+            }
+        }
+    }
