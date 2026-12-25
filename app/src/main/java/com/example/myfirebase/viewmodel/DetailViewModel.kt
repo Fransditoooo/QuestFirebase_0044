@@ -12,3 +12,5 @@ import kotlinx.coroutines.launch
 sealed interface StatusUiDetail {
     data class Success(val siswa: Siswa) : StatusUiDetail
     object Error : StatusUiDetail
+    object Loading : StatusUiDetail
+}
