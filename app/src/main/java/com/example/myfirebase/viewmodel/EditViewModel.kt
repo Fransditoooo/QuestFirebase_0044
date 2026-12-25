@@ -11,3 +11,8 @@ import com.example.myfirebase.modeldata.toDataSiswa
 import com.example.myfirebase.modeldata.toUiStateSiswa
 import com.example.myfirebase.repositori.RepositorySiswa
 import kotlinx.coroutines.launch
+
+class EditViewModel(
+    private val idSiswa: Long,
+    private val repositorySiswa: RepositorySiswa
+)
