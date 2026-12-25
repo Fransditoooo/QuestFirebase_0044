@@ -10,3 +10,4 @@ import com.example.myfirebase.repositori.RepositorySiswa
 import kotlinx.coroutines.launch
 
 sealed interface StatusUiDetail {
+    data class Success(val siswa: Siswa) : StatusUiDetail
