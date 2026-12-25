@@ -18,4 +18,6 @@ sealed interface StatusUiDetail {
 class DetailViewModel(
     private val idSiswa: Long,
     private val repositorySiswa: RepositorySiswa
-)
+) : ViewModel() {
+    var statusUiDetail: StatusUiDetail by mutableStateOf(StatusUiDetail.Loading)
+        private set
