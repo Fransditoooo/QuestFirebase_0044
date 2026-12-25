@@ -15,3 +15,9 @@ object PenyediaViewModel {
             EntryViewModel(aplikasiDataSiswa().container.repositorySiswa)
         }
     }
+
+    fun detailFactory(idSiswa: Long): ViewModelProvider.Factory = viewModelFactory {
+        initializer {
+            DetailViewModel(idSiswa, aplikasiDataSiswa().container.repositorySiswa)
+        }
+    }
