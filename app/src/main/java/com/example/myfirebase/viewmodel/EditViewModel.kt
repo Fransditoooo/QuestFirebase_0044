@@ -41,3 +41,16 @@ class EditViewModel(
         }
     }
 
+    suspend fun editSatuSiswa(): Boolean {
+        return if (validasiInput()) {
+            try {
+                repositorySiswa.postDataSiswa(uiStateSiswa.detailSiswa.toDataSiswa())
+                true
+            } catch (e: Exception) {
+                false
+            }
+        } else {
+            false
+        }
+    }
+}
