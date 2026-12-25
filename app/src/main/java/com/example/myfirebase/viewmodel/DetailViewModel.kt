@@ -14,3 +14,8 @@ sealed interface StatusUiDetail {
     object Error : StatusUiDetail
     object Loading : StatusUiDetail
 }
+
+class DetailViewModel(
+    private val idSiswa: Long,
+    private val repositorySiswa: RepositorySiswa
+)
