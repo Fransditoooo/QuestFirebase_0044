@@ -15,4 +15,6 @@ import kotlinx.coroutines.launch
 class EditViewModel(
     private val idSiswa: Long,
     private val repositorySiswa: RepositorySiswa
-)
+) : ViewModel() {
+    var uiStateSiswa by mutableStateOf(UIStateSiswa())
+        private set
